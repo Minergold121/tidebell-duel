@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBELL DUEL — Mother Brine &amp; the Sunken Bell</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="sun-disc"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="island i1"></div><div class="island i2"></div>
+  <div class="lagoon"></div>
+</div>
+
+<header id="topbar">
+  <div class="brand">🔔 TIDEBELL <span>DUEL</span></div>
+  <div class="mechanic-banner">🌊 <b>TIDE SHIFT:</b> every creature you play <b>pushes the enemy across from it</b> one lane along its arrow — into a neighbour, or off the lagoon! &nbsp;☀≈♣★ Same suit ×2 = <b>RESONANCE</b></div>
+  <div class="top-actions">
+    <button id="btn-sound" title="Sound (M)">🔊</button>
+    <button id="btn-restart" title="Restart duel (R)">↻ Restart</button>
+  </div>
+</header>
+
+<main id="table">
+  <aside id="rail-left">
+    <div class="panel realm">
+      <div class="panel-title">REALM</div>
+      <div class="realm-name">Aurora Lagoon</div>
+      <div class="realm-sub">Dawn · Midday · Dusk lanes</div>
+      <div class="stat-grid">
+        <div><label>ROUND</label><strong id="hud-round">1</strong></div>
+        <div><label>SCORE</label><strong id="hud-score">0</strong></div>
+        <div><label>DECK</label><strong id="hud-deck">21</strong></div>
+        <div><label>DISCARD</label><strong id="hud-discard">0</strong></div>
+      </div>
+    </div>
+    <div class="panel resonance">
+      <div class="panel-title">🔔 RESONANCE</div>
+      <div id="resonance-pips"></div>
+      <div id="resonance-note">Play 2 of a suit: +1 energy.<br>3 of a suit: draw a card.</div>
+      <div class="combo-line">COMBO <strong id="hud-combo">×1</strong></div>
+    </div>
+    <div class="panel howto">
+      <div class="panel-title">HOW TO DUEL</div>
+      <ol>
+        <li>Click a card, then a glowing lane.</li>
+        <li>Its <b>◀ ▶ tide</b> shoves the enemy across.</li>
+        <li><b>END TURN</b> (Space): your cards strike.</li>
+        <li>Empty lane opposite = boss takes it.</li>
+        <li>Keys <b>1–5</b> pick, <b>Q W E</b> place.</li>
+      </ol>
+    </div>
+  </aside>
+
+  <section id="arena">
+    <div id="boss-row">
+      <div class="hero-card boss-hero">
+        <div class="portrait" id="boss-portrait" aria-hidden="true"></div>
+        <div class="hero-info">
+          <div class="hero-name">MOTHER BRINE</div>
+          <div class="hero-title">Keeper of the Sunken Bell</div>
+          <div class="hp-bar"><div id="boss-hp-fill"></div><span id="boss-hp-text">50 / 50</span></div>
+          <div class="hero-badges"><span id="boss-shield" class="badge shield-badge">🛡 0</span><span id="boss-energy" class="badge">⚡ 3</span></div>
+        </div>
+      </div>
+      <div id="boss-hand-wrap">
+        <div class="hand-label">HER HAND — <span class="intent-word">NEXT PLAY TELEGRAPHED ▼</span></div>
+        <div id="boss-hand"></div>
+      </div>
+    </div>
+
+    <div id="board">
+      <div class="lane-labels"><span>☀ DAWN</span><span>◐ MIDDAY</span><span>☾ DUSK</span></div>
+      <div class="board-row" id="boss-board"></div>
+      <div id="tide-line"><span>≈≈≈ the tide line — cards pushed past DAWN/DUSK fall in ≈≈≈</span></div>
+      <div class="board-row" id="player-board"></div>
+    </div>
+
+    <div id="player-row">
+      <div class="hero-card player-hero">
+        <div class="portrait" id="player-portrait" aria-hidden="true"></div>
+        <div class="hero-info">
+          <div class="hero-name">YOU · BELL-DIVER</div>
+          <div class="hero-title">Ring the bell. Sink her!</div>
+          <div class="hp-bar player"><div id="player-hp-fill"></div><span id="player-hp-text">30 / 30</span></div>
+          <div class="hero-badges"><span id="player-shield" class="badge shield-badge">🛡 0</span><span id="energy-orbs"></span></div>
+        </div>
+      </div>
+      <div id="hand-wrap">
+        <div class="hand-label" id="hand-hint">YOUR HAND — click a card</div>
+        <div id="hand"></div>
+      </div>
+      <button id="btn-end">END TURN<small>your cards strike</small></button>
+    </div>
+  </section>
+
+  <aside id="rail-right">
+    <div class="panel intent-panel">
+      <div class="panel-title">⚠ BOSS INTENT</div>
+      <div id="intent-list"></div>
+      <div class="intent-note">Her cards strike first next turn, then she plays these. Block, shove, or race her.</div>
+    </div>
+    <div class="panel log-panel">
+      <div class="panel-title">DUEL LOG</div>
+      <ul id="log"></ul>
+    </div>
+    <div class="panel legend">
+      <div class="panel-title">SUITS</div>
+      <div class="suit-row"><span class="suit-chip sun">☀</span> Sun <span class="suit-chip wave">≈</span> Wave</div>
+      <div class="suit-row"><span class="suit-chip leaf">♣</span> Leaf <span class="suit-chip star">★</span> Star</div>
+      <div class="legend-note">⚓ Anchor: no push, +2 shield.<br>⚔ attack · ♥ health · ⚡ cost</div>
+    </div>
+  </aside>
+</main>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card"></div>
+</div>
+<canvas id="fx"></canvas>
+<script type="module" src="main.js"></script>
+</body>
+</html>
